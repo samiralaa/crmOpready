@@ -1,0 +1,23 @@
+{
+    "Industry": [
+        {"value": "contracting", "label": {"ar": "مقاولات", "en": "Contracting"}},
+        {"value": "distribution", "label": {"ar": "توزيع", "en": "Distribution"}},
+        {"value": "manufacturing", "label": {"ar": "تصنيع", "en": "Manufacturing"}},
+        {"value": "retail", "label": {"ar": "تجزئة", "en": "Retail"}},
+        {"value": "services", "label": {"ar": "خدمات", "en": "Services"}},
+        {"value": "healthcare", "label": {"ar": "صحة", "en": "Healthcare"}},
+        {"value": "education", "label": {"ar": "تعليم", "en": "Education"}},
+        {"value": "technology", "label": {"ar": "تقنية", "en": "Technology"}},
+        {"value": "other", "label": {"ar": "أخرى", "en": "Other"}}
+    ],
+    "ProductUnit": [
+        {"value": "unit", "label": {"ar": "وحدة", "en": "Unit"}},
+        {"value": "service", "label": {"ar": "خدمة", "en": "Service"}},
+        {"value": "hour", "label": {"ar": "ساعة", "en": "Hour"}},
+        {"value": "day", "label": {"ar": "يوم", "en": "Day"}},
+        {"value": "month", "label": {"ar": "شهر", "en": "Month"}},
+        {"value": "kg", "label": {"ar": "كيلو", "en": "Kg"}},
+        {"value": "meter", "label": {"ar": "متر", "en": "Meter"}},
+        {"value": "box", "label": {"ar": "كرتونة", "en": "Box"}}
+    ]
+}

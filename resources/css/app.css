@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@source '../views';
+
+/*
+ * Desk look: neutral greys, compact 13px type, borderless grey inputs,
+ * near-black primary buttons, coloured status pills.
+ * RTL first: layouts use logical utilities only (ms-/me-, ps-/pe-, start-/end-,
+ * border-s/border-e, text-start/text-end) so the same markup works in English.
+ */
+@theme {
+    --font-sans: 'Inter', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: oklch(0.97 0.014 254.604);
+    --color-brand-100: oklch(0.932 0.032 255.585);
+    --color-brand-500: oklch(0.623 0.214 259.815);
+    --color-brand-600: oklch(0.546 0.245 262.881);
+    --color-brand-700: oklch(0.488 0.243 264.376);
+}
+
+@layer base {
+    html {
+        font-size: 13px;
+    }
+
+    body {
+        @apply bg-white text-neutral-900;
+    }
+}
+
+@utility input {
+    @apply block h-8 w-full rounded-md border border-transparent bg-neutral-100 px-2.5 text-[13px] text-neutral-900 outline-none transition placeholder:text-neutral-400 hover:bg-neutral-200/60 focus:border-neutral-300 focus:bg-white focus:ring-2 focus:ring-neutral-200 disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-500;
+}
+
+@utility btn {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 text-[13px] font-medium whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+    @apply btn bg-neutral-900 text-white hover:bg-neutral-700;
+}
+
+@utility btn-secondary {
+    @apply btn bg-neutral-100 text-neutral-800 hover:bg-neutral-200;
+}
+
+@utility btn-ghost {
+    @apply btn text-neutral-700 hover:bg-neutral-100;
+}
+
+@utility btn-danger {
+    @apply btn bg-red-50 text-red-700 hover:bg-red-100;
+}
+
+@utility card {
+    @apply rounded-lg border border-neutral-200 bg-white;
+}
+
+@utility label {
+    @apply mb-1 block text-xs text-neutral-600;
+}

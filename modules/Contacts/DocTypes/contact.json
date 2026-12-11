@@ -1,0 +1,26 @@
+{
+    "name": "Contact",
+    "label": {"ar": "جهة اتصال", "en": "Contact"},
+    "module": "Contacts",
+    "table": "contacts",
+    "naming": "CON-.#####",
+    "title_field": "full_name",
+    "fields": [
+        {"name": "full_name", "type": "Data", "label": {"ar": "الاسم", "en": "Full name"}, "required": true, "in_list": true, "search": true},
+        {"name": "job_title", "type": "Data", "label": {"ar": "المسمى الوظيفي", "en": "Job title"}, "in_list": true},
+        {"name": "organization_id", "type": "Link", "target": "Organization", "label": {"ar": "الشركة", "en": "Organization"}, "in_list": true, "in_filter": true},
+        {"name": "mobile", "type": "Phone", "label": {"ar": "الموبايل", "en": "Mobile"}, "in_list": true, "search": true},
+        {"name": "whatsapp", "type": "Phone", "label": {"ar": "واتساب", "en": "WhatsApp"}},
+        {"name": "email", "type": "Email", "label": {"ar": "الإيميل", "en": "Email"}, "search": true},
+        {"name": "owner_id", "type": "Link", "target": "User", "label": {"ar": "المسؤول", "en": "Owner"}, "in_filter": true},
+        {"name": "notes", "type": "Text", "label": {"ar": "ملاحظات", "en": "Notes"}}
+    ],
+    "layout": [
+        {"section": {"ar": "البيانات الأساسية", "en": "Details"}, "columns": [["full_name", "job_title", "organization_id"], ["mobile", "whatsapp", "email", "owner_id"]]},
+        {"section": {"ar": "ملاحظات", "en": "Notes"}, "columns": [["notes"]]}
+    ],
+    "permissions": [
+        {"role": "Sales User", "read": "all", "create": true, "write": "own"},
+        {"role": "Sales Manager", "read": "all", "create": true, "write": "all", "delete": true, "export": true}
+    ]
+}

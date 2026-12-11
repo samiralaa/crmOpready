@@ -1,0 +1,30 @@
+{
+    "name": "Organization",
+    "label": {"ar": "شركة عميلة", "en": "Organization"},
+    "module": "Contacts",
+    "table": "organizations",
+    "naming": "ORG-.#####",
+    "title_field": "name",
+    "fields": [
+        {"name": "name", "type": "Data", "label": {"ar": "اسم الشركة", "en": "Name"}, "required": true, "unique": true, "in_list": true, "search": true},
+        {"name": "industry", "type": "Select", "label": {"ar": "النشاط", "en": "Industry"}, "options": "Industry", "in_list": true, "in_filter": true},
+        {"name": "city", "type": "Data", "label": {"ar": "المدينة", "en": "City"}, "in_list": true, "search": true},
+        {"name": "phone", "type": "Phone", "label": {"ar": "التليفون", "en": "Phone"}, "search": true},
+        {"name": "email", "type": "Email", "label": {"ar": "الإيميل", "en": "Email"}},
+        {"name": "website", "type": "Data", "label": {"ar": "الموقع", "en": "Website"}},
+        {"name": "tax_id", "type": "Data", "label": {"ar": "الرقم الضريبي", "en": "Tax ID"}, "length": 32},
+        {"name": "cr_number", "type": "Data", "label": {"ar": "السجل التجاري", "en": "Commercial registration"}, "length": 32},
+        {"name": "address", "type": "Text", "label": {"ar": "العنوان", "en": "Address"}},
+        {"name": "owner_id", "type": "Link", "target": "User", "label": {"ar": "المسؤول", "en": "Owner"}, "in_list": true, "in_filter": true},
+        {"name": "notes", "type": "Text", "label": {"ar": "ملاحظات", "en": "Notes"}}
+    ],
+    "layout": [
+        {"section": {"ar": "البيانات الأساسية", "en": "Details"}, "columns": [["name", "industry", "city", "owner_id"], ["phone", "email", "website"]]},
+        {"section": {"ar": "البيانات الرسمية", "en": "Legal"}, "columns": [["tax_id", "cr_number"], ["address"]]},
+        {"section": {"ar": "ملاحظات", "en": "Notes"}, "columns": [["notes"]]}
+    ],
+    "permissions": [
+        {"role": "Sales User", "read": "all", "create": true, "write": "own"},
+        {"role": "Sales Manager", "read": "all", "create": true, "write": "all", "delete": true, "export": true}
+    ]
+}

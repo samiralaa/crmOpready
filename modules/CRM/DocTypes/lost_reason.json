@@ -1,0 +1,17 @@
+{
+    "name": "LostReason",
+    "label": {"ar": "سبب خسارة", "en": "Lost reason"},
+    "module": "CRM",
+    "table": "crm_lost_reasons",
+    "naming": "LR-.###",
+    "title_field": "reason",
+    "fields": [
+        {"name": "reason", "type": "Data", "label": {"ar": "السبب", "en": "Reason"}, "required": true, "unique": true, "in_list": true, "search": true},
+        {"name": "description", "type": "Text", "label": {"ar": "الوصف", "en": "Description"}}
+    ],
+    "permissions": [
+        {"role": "Sales User", "read": true},
+        {"role": "Sales Manager", "read": true, "create": true, "write": true, "delete": true}
+    ],
+    "track_changes": false
+}

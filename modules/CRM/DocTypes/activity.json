@@ -1,0 +1,30 @@
+{
+    "name": "Activity",
+    "label": {"ar": "نشاط", "en": "Activity"},
+    "module": "CRM",
+    "table": "crm_activities",
+    "naming": "ACT-.#####",
+    "title_field": "subject",
+    "status_field": "status",
+    "sort": "due_at",
+    "fields": [
+        {"name": "subject", "type": "Data", "label": {"ar": "الموضوع", "en": "Subject"}, "required": true, "in_list": true, "search": true},
+        {"name": "type", "type": "Select", "label": {"ar": "النوع", "en": "Type"}, "options": "ActivityType", "default": "task", "required": true, "in_list": true, "in_filter": true},
+        {"name": "status", "type": "Select", "label": {"ar": "الحالة", "en": "Status"}, "options": "ActivityStatus", "default": "open", "required": true, "in_list": true, "in_filter": true},
+        {"name": "due_at", "type": "Datetime", "label": {"ar": "الموعد", "en": "Due"}, "in_list": true},
+        {"name": "owner_id", "type": "Link", "target": "User", "label": {"ar": "المسؤول", "en": "Owner"}, "in_list": true, "in_filter": true},
+        {"name": "lead_id", "type": "Link", "target": "Lead", "label": {"ar": "العميل المحتمل", "en": "Lead"}},
+        {"name": "deal_id", "type": "Link", "target": "Deal", "label": {"ar": "الصفقة", "en": "Deal"}, "in_filter": true},
+        {"name": "organization_id", "type": "Link", "target": "Organization", "label": {"ar": "الشركة", "en": "Organization"}},
+        {"name": "result", "type": "Text", "label": {"ar": "النتيجة", "en": "Outcome"}}
+    ],
+    "layout": [
+        {"section": {"ar": "النشاط", "en": "Activity"}, "columns": [["subject", "type", "status"], ["due_at", "owner_id"]]},
+        {"section": {"ar": "مرتبط بـ", "en": "Related to"}, "columns": [["lead_id", "deal_id"], ["organization_id"]]},
+        {"section": {"ar": "النتيجة", "en": "Outcome"}, "columns": [["result"]]}
+    ],
+    "permissions": [
+        {"role": "Sales User", "read": "own", "create": true, "write": "own", "delete": "own"},
+        {"role": "Sales Manager", "read": "all", "create": true, "write": "all", "delete": true, "export": true}
+    ]
+}

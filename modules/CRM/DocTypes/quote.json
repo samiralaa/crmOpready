@@ -1,0 +1,229 @@
+{
+    "name": "Quote",
+    "label": {
+        "ar": "عرض سعر",
+        "en": "Quote"
+    },
+    "module": "CRM",
+    "table": "crm_quotes",
+    "naming": "QT-.YYYY.-.#####",
+    "title_field": "number",
+    "status_field": "status",
+    "fields": [
+        {
+            "name": "organization_id",
+            "type": "Link",
+            "target": "Organization",
+            "label": {
+                "ar": "الشركة",
+                "en": "Organization"
+            },
+            "required": true,
+            "in_list": true,
+            "in_filter": true
+        },
+        {
+            "name": "contact_id",
+            "type": "Link",
+            "target": "Contact",
+            "label": {
+                "ar": "جهة الاتصال",
+                "en": "Contact"
+            }
+        },
+        {
+            "name": "deal_id",
+            "type": "Link",
+            "target": "Deal",
+            "label": {
+                "ar": "الصفقة",
+                "en": "Deal"
+            },
+            "in_filter": true
+        },
+        {
+            "name": "status",
+            "type": "Select",
+            "label": {
+                "ar": "الحالة",
+                "en": "Status"
+            },
+            "options": "QuoteStatus",
+            "default": "draft",
+            "required": true,
+            "in_list": true,
+            "in_filter": true
+        },
+        {
+            "name": "valid_until",
+            "type": "Date",
+            "label": {
+                "ar": "صالح حتى",
+                "en": "Valid until"
+            },
+            "in_list": true
+        },
+        {
+            "name": "currency",
+            "type": "Select",
+            "label": {
+                "ar": "العملة",
+                "en": "Currency"
+            },
+            "options": "Currency",
+            "default": "SAR"
+        },
+        {
+            "name": "items",
+            "type": "Table",
+            "target": "QuoteItem",
+            "label": {
+                "ar": "البنود",
+                "en": "Items"
+            },
+            "required": true
+        },
+        {
+            "name": "discount_percent",
+            "type": "Percent",
+            "label": {
+                "ar": "نسبة الخصم",
+                "en": "Discount %"
+            },
+            "default": 0
+        },
+        {
+            "name": "tax_rate",
+            "type": "Percent",
+            "label": {
+                "ar": "نسبة الضريبة",
+                "en": "Tax rate"
+            },
+            "default": 15
+        },
+        {
+            "name": "subtotal",
+            "type": "Currency",
+            "label": {
+                "ar": "الإجمالي قبل الخصم",
+                "en": "Subtotal"
+            },
+            "read_only": true
+        },
+        {
+            "name": "tax_amount",
+            "type": "Currency",
+            "label": {
+                "ar": "الضريبة",
+                "en": "Tax"
+            },
+            "read_only": true
+        },
+        {
+            "name": "total",
+            "type": "Currency",
+            "label": {
+                "ar": "الإجمالي",
+                "en": "Total"
+            },
+            "read_only": true,
+            "in_list": true
+        },
+        {
+            "name": "terms",
+            "type": "Text",
+            "label": {
+                "ar": "الشروط",
+                "en": "Terms"
+            }
+        },
+        {
+            "name": "owner_id",
+            "type": "Link",
+            "target": "User",
+            "label": {
+                "ar": "المسؤول",
+                "en": "Owner"
+            },
+            "in_list": true,
+            "in_filter": true
+        }
+    ],
+    "layout": [
+        {
+            "section": {
+                "ar": "العميل",
+                "en": "Customer"
+            },
+            "columns": [
+                [
+                    "organization_id",
+                    "contact_id",
+                    "deal_id"
+                ],
+                [
+                    "status",
+                    "valid_until",
+                    "currency",
+                    "owner_id"
+                ]
+            ]
+        },
+        {
+            "section": {
+                "ar": "البنود",
+                "en": "Items"
+            },
+            "columns": [
+                [
+                    "items"
+                ]
+            ]
+        },
+        {
+            "section": {
+                "ar": "الإجماليات",
+                "en": "Totals"
+            },
+            "columns": [
+                [
+                    "discount_percent",
+                    "tax_rate"
+                ],
+                [
+                    "subtotal",
+                    "tax_amount",
+                    "total"
+                ]
+            ]
+        },
+        {
+            "section": {
+                "ar": "الشروط",
+                "en": "Terms"
+            },
+            "columns": [
+                [
+                    "terms"
+                ]
+            ]
+        }
+    ],
+    "permissions": [
+        {
+            "role": "Sales User",
+            "read": "own",
+            "create": true,
+            "write": "own"
+        },
+        {
+            "role": "Sales Manager",
+            "read": "all",
+            "create": true,
+            "write": "all",
+            "delete": true,
+            "export": true
+        }
+    ],
+    "print": "/app/quote/{id}/print"
+}

@@ -1,0 +1,16 @@
+{
+    "name": "QuoteItem",
+    "label": {"ar": "بند عرض سعر", "en": "Quote item"},
+    "module": "CRM",
+    "table": "crm_quote_items",
+    "is_child": true,
+    "title_field": "description",
+    "fields": [
+        {"name": "product_id", "type": "Link", "target": "Product", "label": {"ar": "المنتج", "en": "Product"}},
+        {"name": "description", "type": "Data", "label": {"ar": "الوصف", "en": "Description"}, "required": true},
+        {"name": "qty", "type": "Float", "label": {"ar": "الكمية", "en": "Qty"}, "required": true, "default": 1},
+        {"name": "rate", "type": "Currency", "label": {"ar": "السعر", "en": "Rate"}, "required": true},
+        {"name": "amount", "type": "Currency", "label": {"ar": "المبلغ", "en": "Amount"}, "read_only": true}
+    ],
+    "permissions": []
+}

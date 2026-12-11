@@ -1,0 +1,32 @@
+{
+    "name": "Deal",
+    "label": {"ar": "صفقة", "en": "Deal"},
+    "module": "CRM",
+    "table": "crm_deals",
+    "naming": "DEAL-.YYYY.-.#####",
+    "title_field": "title",
+    "status_field": "stage",
+    "fields": [
+        {"name": "title", "type": "Data", "label": {"ar": "عنوان الصفقة", "en": "Title"}, "required": true, "in_list": true, "search": true},
+        {"name": "organization_id", "type": "Link", "target": "Organization", "label": {"ar": "الشركة", "en": "Organization"}, "in_list": true, "in_filter": true},
+        {"name": "contact_id", "type": "Link", "target": "Contact", "label": {"ar": "جهة الاتصال", "en": "Contact"}},
+        {"name": "stage", "type": "Select", "label": {"ar": "المرحلة", "en": "Stage"}, "options": "DealStage", "default": "new", "required": true, "in_list": true, "in_filter": true},
+        {"name": "amount", "type": "Currency", "label": {"ar": "القيمة", "en": "Amount"}, "in_list": true},
+        {"name": "currency", "type": "Select", "label": {"ar": "العملة", "en": "Currency"}, "options": "Currency", "default": "SAR"},
+        {"name": "probability", "type": "Percent", "label": {"ar": "احتمال الإغلاق", "en": "Probability"}},
+        {"name": "expected_close", "type": "Date", "label": {"ar": "تاريخ الإغلاق المتوقع", "en": "Expected close"}, "in_list": true},
+        {"name": "lost_reason_id", "type": "Link", "target": "LostReason", "label": {"ar": "سبب الخسارة", "en": "Lost reason"}, "in_filter": true},
+        {"name": "lead_id", "type": "Link", "target": "Lead", "label": {"ar": "العميل المحتمل", "en": "Lead"}, "read_only": true},
+        {"name": "owner_id", "type": "Link", "target": "User", "label": {"ar": "المسؤول", "en": "Owner"}, "in_list": true, "in_filter": true},
+        {"name": "notes", "type": "Text", "label": {"ar": "ملاحظات", "en": "Notes"}}
+    ],
+    "layout": [
+        {"section": {"ar": "الصفقة", "en": "Deal"}, "columns": [["title", "organization_id", "contact_id", "owner_id"], ["stage", "amount", "currency", "probability", "expected_close"]]},
+        {"section": {"ar": "النتيجة", "en": "Outcome"}, "columns": [["lost_reason_id"], ["lead_id"]]},
+        {"section": {"ar": "ملاحظات", "en": "Notes"}, "columns": [["notes"]]}
+    ],
+    "permissions": [
+        {"role": "Sales User", "read": "own", "create": true, "write": "own"},
+        {"role": "Sales Manager", "read": "all", "create": true, "write": "all", "delete": true, "export": true}
+    ]
+}

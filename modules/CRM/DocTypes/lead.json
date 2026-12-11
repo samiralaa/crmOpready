@@ -1,0 +1,238 @@
+{
+    "name": "Lead",
+    "label": {
+        "ar": "عميل محتمل",
+        "en": "Lead"
+    },
+    "module": "CRM",
+    "table": "crm_leads",
+    "naming": "LEAD-.YYYY.-.#####",
+    "title_field": "full_name",
+    "status_field": "status",
+    "sort": "-created_at",
+    "fields": [
+        {
+            "name": "full_name",
+            "type": "Data",
+            "label": {
+                "ar": "الاسم",
+                "en": "Full name"
+            },
+            "required": true,
+            "in_list": true,
+            "search": true
+        },
+        {
+            "name": "mobile",
+            "type": "Phone",
+            "label": {
+                "ar": "الموبايل",
+                "en": "Mobile"
+            },
+            "unique": true,
+            "in_list": true,
+            "search": true
+        },
+        {
+            "name": "email",
+            "type": "Email",
+            "label": {
+                "ar": "الإيميل",
+                "en": "Email"
+            },
+            "search": true
+        },
+        {
+            "name": "company_name",
+            "type": "Data",
+            "label": {
+                "ar": "اسم الشركة",
+                "en": "Company"
+            },
+            "in_list": true,
+            "search": true
+        },
+        {
+            "name": "source",
+            "type": "Select",
+            "label": {
+                "ar": "المصدر",
+                "en": "Source"
+            },
+            "options": "LeadSource",
+            "in_list": true,
+            "in_filter": true
+        },
+        {
+            "name": "status",
+            "type": "Select",
+            "label": {
+                "ar": "الحالة",
+                "en": "Status"
+            },
+            "options": "LeadStatus",
+            "default": "new",
+            "required": true,
+            "in_list": true,
+            "in_filter": true
+        },
+        {
+            "name": "owner_id",
+            "type": "Link",
+            "target": "User",
+            "label": {
+                "ar": "المسؤول",
+                "en": "Owner"
+            },
+            "in_list": true,
+            "in_filter": true
+        },
+        {
+            "name": "organization_id",
+            "type": "Link",
+            "target": "Organization",
+            "label": {
+                "ar": "الشركة",
+                "en": "Organization"
+            },
+            "read_only": true
+        },
+        {
+            "name": "contact_id",
+            "type": "Link",
+            "target": "Contact",
+            "label": {
+                "ar": "جهة الاتصال",
+                "en": "Contact"
+            },
+            "read_only": true
+        },
+        {
+            "name": "deal_id",
+            "type": "Link",
+            "target": "Deal",
+            "label": {
+                "ar": "الصفقة",
+                "en": "Deal"
+            },
+            "read_only": true
+        },
+        {
+            "name": "ai_temperature",
+            "type": "Select",
+            "label": {
+                "ar": "تقييم الذكاء الاصطناعي",
+                "en": "AI rating"
+            },
+            "options": "AiTemperature",
+            "read_only": true,
+            "in_list": true,
+            "in_filter": true
+        },
+        {
+            "name": "ai_score",
+            "type": "Int",
+            "label": {
+                "ar": "احتمال الشراء %",
+                "en": "Buying likelihood %"
+            },
+            "read_only": true
+        },
+        {
+            "name": "ai_summary",
+            "type": "Text",
+            "label": {
+                "ar": "ملخص المحادثة",
+                "en": "Conversation summary"
+            },
+            "read_only": true
+        },
+        {
+            "name": "notes",
+            "type": "Text",
+            "label": {
+                "ar": "ملاحظات",
+                "en": "Notes"
+            }
+        }
+    ],
+    "layout": [
+        {
+            "section": {
+                "ar": "البيانات الأساسية",
+                "en": "Details"
+            },
+            "columns": [
+                [
+                    "full_name",
+                    "mobile",
+                    "email",
+                    "company_name"
+                ],
+                [
+                    "source",
+                    "status",
+                    "owner_id"
+                ]
+            ]
+        },
+        {
+            "section": {
+                "ar": "التحويل",
+                "en": "Conversion"
+            },
+            "columns": [
+                [
+                    "organization_id",
+                    "contact_id"
+                ],
+                [
+                    "deal_id"
+                ]
+            ]
+        },
+        {
+            "section": {
+                "ar": "تقييم الذكاء الاصطناعي",
+                "en": "AI insight"
+            },
+            "columns": [
+                [
+                    "ai_temperature",
+                    "ai_score"
+                ],
+                [
+                    "ai_summary"
+                ]
+            ]
+        },
+        {
+            "section": {
+                "ar": "ملاحظات",
+                "en": "Notes"
+            },
+            "columns": [
+                [
+                    "notes"
+                ]
+            ]
+        }
+    ],
+    "permissions": [
+        {
+            "role": "Sales User",
+            "read": "own",
+            "create": true,
+            "write": "own"
+        },
+        {
+            "role": "Sales Manager",
+            "read": "all",
+            "create": true,
+            "write": "all",
+            "delete": true,
+            "export": true
+        }
+    ],
+    "track_changes": true
+}

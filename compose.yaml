@@ -1,0 +1,42 @@
+# Local services for development: docker compose up -d
+# The app itself runs on your machine (php artisan serve + npm run dev).
+services:
+    pgsql:
+        image: 'postgres:17'
+        ports:
+            - '${DB_PORT:-5432}:5432'
+        environment:
+            POSTGRES_DB: '${DB_DATABASE:-devinar_central}'
+            POSTGRES_USER: '${DB_USERNAME:-devinar}'
+            POSTGRES_PASSWORD: '${DB_PASSWORD:-secret}'
+        volumes:
+            - 'pgsql-data:/var/lib/postgresql/data'
+            - './docker/pgsql/create-testing-database.sql:/docker-entrypoint-initdb.d/10-create-testing-database.sql'
+        healthcheck:
+            test: ['CMD', 'pg_isready', '-q', '-d', '${DB_DATABASE:-devinar_central}', '-U', '${DB_USERNAME:-devinar}']
+            retries: 3
+            timeout: 5s
+
+    redis:
+        image: 'redis:7-alpine'
+        ports:
+            - '${REDIS_PORT:-6379}:6379'
+
+    meilisearch:
+        image: 'getmeili/meilisearch:latest'
+        ports:
+            - '7700:7700'
+        environment:
+            MEILI_NO_ANALYTICS: 'true'
+        volumes:
+            - 'meilisearch-data:/meili_data'
+
+    mailpit:
+        image: 'axllent/mailpit:latest'
+        ports:
+            - '1025:1025'
+            - '8025:8025'
+
+volumes:
+    pgsql-data:
+    meilisearch-data:

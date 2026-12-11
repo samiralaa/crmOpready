@@ -1,0 +1,27 @@
+# Devinar CRM on shared hosting (cPanel): the whole app sits in public_html
+# and every request is served from the public/ folder only. Nothing else
+# (.env, database, storage, vendor...) can be reached from the web.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # SSL certificate checks (cPanel AutoSSL / Let's Encrypt) stay as they are.
+    RewriteRule ^\.well-known/ - [L]
+
+    # Already inside public/: let public/.htaccess route it.
+    RewriteCond %{REQUEST_URI} ^/public/
+    RewriteRule ^ - [L]
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Belt and braces, in case rewriting is ever switched off.
+<IfModule mod_alias.c>
+    RedirectMatch 404 ^/(\.env.*|\.git.*|artisan|composer\.(json|lock)|database|storage|vendor|bootstrap|config|modules|routes|resources|lang|deploy)(/.*)?$
+</IfModule>
+
+<FilesMatch "^\.(env|git|htpasswd)">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

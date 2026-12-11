@@ -1,0 +1,303 @@
+{
+    "LeadSource": [
+        {
+            "value": "website",
+            "label": {
+                "ar": "الموقع",
+                "en": "Website"
+            }
+        },
+        {
+            "value": "whatsapp",
+            "label": {
+                "ar": "واتساب",
+                "en": "WhatsApp"
+            }
+        },
+        {
+            "value": "phone",
+            "label": {
+                "ar": "مكالمة",
+                "en": "Phone call"
+            }
+        },
+        {
+            "value": "referral",
+            "label": {
+                "ar": "ترشيح",
+                "en": "Referral"
+            }
+        },
+        {
+            "value": "social",
+            "label": {
+                "ar": "سوشيال ميديا",
+                "en": "Social media"
+            }
+        },
+        {
+            "value": "exhibition",
+            "label": {
+                "ar": "معرض",
+                "en": "Exhibition"
+            }
+        },
+        {
+            "value": "other",
+            "label": {
+                "ar": "أخرى",
+                "en": "Other"
+            }
+        }
+    ],
+    "LeadStatus": [
+        {
+            "value": "new",
+            "label": {
+                "ar": "جديد",
+                "en": "New"
+            },
+            "color": "blue"
+        },
+        {
+            "value": "contacted",
+            "label": {
+                "ar": "تم التواصل",
+                "en": "Contacted"
+            },
+            "color": "orange"
+        },
+        {
+            "value": "qualified",
+            "label": {
+                "ar": "مؤهل",
+                "en": "Qualified"
+            },
+            "color": "green"
+        },
+        {
+            "value": "unqualified",
+            "label": {
+                "ar": "غير مؤهل",
+                "en": "Unqualified"
+            },
+            "color": "gray"
+        }
+    ],
+    "DealStage": [
+        {
+            "value": "new",
+            "label": {
+                "ar": "جديدة",
+                "en": "New"
+            },
+            "color": "gray"
+        },
+        {
+            "value": "qualification",
+            "label": {
+                "ar": "تأهيل",
+                "en": "Qualification"
+            },
+            "color": "blue"
+        },
+        {
+            "value": "proposal",
+            "label": {
+                "ar": "عرض سعر",
+                "en": "Proposal"
+            },
+            "color": "purple"
+        },
+        {
+            "value": "negotiation",
+            "label": {
+                "ar": "تفاوض",
+                "en": "Negotiation"
+            },
+            "color": "orange"
+        },
+        {
+            "value": "won",
+            "label": {
+                "ar": "مكسوبة",
+                "en": "Won"
+            },
+            "color": "green"
+        },
+        {
+            "value": "lost",
+            "label": {
+                "ar": "خسرانة",
+                "en": "Lost"
+            },
+            "color": "red"
+        }
+    ],
+    "ActivityType": [
+        {
+            "value": "task",
+            "label": {
+                "ar": "مهمة",
+                "en": "Task"
+            },
+            "color": "blue"
+        },
+        {
+            "value": "call",
+            "label": {
+                "ar": "مكالمة",
+                "en": "Call"
+            },
+            "color": "green"
+        },
+        {
+            "value": "meeting",
+            "label": {
+                "ar": "اجتماع",
+                "en": "Meeting"
+            },
+            "color": "purple"
+        },
+        {
+            "value": "whatsapp",
+            "label": {
+                "ar": "واتساب",
+                "en": "WhatsApp"
+            },
+            "color": "green"
+        },
+        {
+            "value": "email",
+            "label": {
+                "ar": "إيميل",
+                "en": "Email"
+            },
+            "color": "gray"
+        }
+    ],
+    "ActivityStatus": [
+        {
+            "value": "open",
+            "label": {
+                "ar": "مفتوح",
+                "en": "Open"
+            },
+            "color": "orange"
+        },
+        {
+            "value": "done",
+            "label": {
+                "ar": "تم",
+                "en": "Done"
+            },
+            "color": "green"
+        },
+        {
+            "value": "cancelled",
+            "label": {
+                "ar": "ملغي",
+                "en": "Cancelled"
+            },
+            "color": "gray"
+        }
+    ],
+    "QuoteStatus": [
+        {
+            "value": "draft",
+            "label": {
+                "ar": "مسودة",
+                "en": "Draft"
+            },
+            "color": "gray"
+        },
+        {
+            "value": "sent",
+            "label": {
+                "ar": "اتبعت",
+                "en": "Sent"
+            },
+            "color": "blue"
+        },
+        {
+            "value": "accepted",
+            "label": {
+                "ar": "اتقبل",
+                "en": "Accepted"
+            },
+            "color": "green"
+        },
+        {
+            "value": "rejected",
+            "label": {
+                "ar": "اترفض",
+                "en": "Rejected"
+            },
+            "color": "red"
+        },
+        {
+            "value": "expired",
+            "label": {
+                "ar": "انتهى",
+                "en": "Expired"
+            },
+            "color": "orange"
+        }
+    ],
+    "Currency": [
+        {
+            "value": "SAR",
+            "label": {
+                "ar": "ريال سعودي",
+                "en": "Saudi riyal"
+            }
+        },
+        {
+            "value": "EGP",
+            "label": {
+                "ar": "جنيه مصري",
+                "en": "Egyptian pound"
+            }
+        },
+        {
+            "value": "USD",
+            "label": {
+                "ar": "دولار أمريكي",
+                "en": "US dollar"
+            }
+        },
+        {
+            "value": "AED",
+            "label": {
+                "ar": "درهم إماراتي",
+                "en": "UAE dirham"
+            }
+        }
+    ],
+    "AiTemperature": [
+        {
+            "value": "hot",
+            "label": {
+                "ar": "ساخن",
+                "en": "Hot"
+            },
+            "color": "red"
+        },
+        {
+            "value": "warm",
+            "label": {
+                "ar": "دافئ",
+                "en": "Warm"
+            },
+            "color": "orange"
+        },
+        {
+            "value": "cold",
+            "label": {
+                "ar": "بارد",
+                "en": "Cold"
+            },
+            "color": "blue"
+        }
+    ]
+}

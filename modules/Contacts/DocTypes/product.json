@@ -1,0 +1,26 @@
+{
+    "name": "Product",
+    "label": {"ar": "منتج أو خدمة", "en": "Product"},
+    "module": "Contacts",
+    "table": "products",
+    "naming": "PRD-.#####",
+    "title_field": "name",
+    "status_field": null,
+    "fields": [
+        {"name": "name", "type": "Data", "label": {"ar": "الاسم", "en": "Name"}, "required": true, "in_list": true, "search": true},
+        {"name": "code", "type": "Data", "label": {"ar": "الكود", "en": "Code"}, "unique": true, "in_list": true, "search": true, "length": 64},
+        {"name": "unit", "type": "Select", "label": {"ar": "الوحدة", "en": "Unit"}, "options": "ProductUnit", "default": "unit", "in_list": true, "in_filter": true},
+        {"name": "price", "type": "Currency", "label": {"ar": "السعر", "en": "Price"}, "in_list": true},
+        {"name": "tax_rate", "type": "Percent", "label": {"ar": "نسبة الضريبة", "en": "Tax rate"}, "default": 15},
+        {"name": "is_active", "type": "Check", "label": {"ar": "نشط", "en": "Active"}, "default": true},
+        {"name": "description", "type": "Text", "label": {"ar": "الوصف", "en": "Description"}}
+    ],
+    "layout": [
+        {"section": {"ar": "البيانات الأساسية", "en": "Details"}, "columns": [["name", "code", "unit"], ["price", "tax_rate", "is_active"]]},
+        {"section": {"ar": "الوصف", "en": "Description"}, "columns": [["description"]]}
+    ],
+    "permissions": [
+        {"role": "Sales User", "read": true},
+        {"role": "Sales Manager", "read": true, "create": true, "write": true, "delete": true, "export": true}
+    ]
+}
