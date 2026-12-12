@@ -60,6 +60,7 @@ php artisan devinar:tenant acme acme.localhost --name="شركة أكمي" --admi
 
 ```bash
 php artisan test          # Pest (محتاج PostgreSQL شغال وقاعدة devinar_testing)
+DB_CONNECTION=mariadb DB_PORT=3306 php artisan test   # نفس الاختبارات على MySQL/MariaDB
 composer lint             # Pint + Larastan
 npm run typecheck         # vue-tsc
 ```
@@ -152,6 +153,19 @@ AI_DAILY_LIMIT=300           # تحليلات لكل شركة في اليوم
 4. افتح `https://<عنوان الموقع>/install.php?token=<INSTALL_TOKEN>`: بيفحص السيرفر، وبيعمل الشركة على نفس العنوان اللي فتحت منه، ومدير النظام بالإيميل وكلمة المرور اللي تختارهم، وبيانات تجريبية لو عايز. بعد ما يخلص بيقفل نفسه.
 
 تحديث نسخة مرفوعة: ارفع الملفات الجديدة **من غير** `.env` و`database/database.sqlite` و`database/tenant*`، وبعدين شغّل الـ migrations (من Terminal لو متاح: `php artisan migrate --force && php artisan tenants:migrate --force`).
+
+## النشر على Hostinger أو أي استضافة بـ MySQL / MariaDB
+
+الاستضافة المشتركة مش بتسمح للنظام يعمل قواعد بيانات بنفسه، فبتعمل قاعدتين من لوحة الاستضافة: واحدة للمنصة، وواحدة فاضية للشركة. والتطبيق نفسه بيتحط **جنب** `public_html` مش جواه، فمفيش أي ملف من ملفاته (زي `.env`) يوصله الزوار.
+
+1. على جهازك: `composer install --no-dev` و `npm run build`، وبعدين:
+   `python3 deploy/build-shared-package.py --mysql https://<عنوان الموقع>`
+   بيطلع `deploy/output/devinar-crm-mysql.zip` وجواه مجلدين: `crm/` (التطبيق) و `public_html/` (الواجهة بس).
+2. لوحة الاستضافة ← **Databases**: اعمل قاعدتين (وكل واحدة بمستخدمها وكلمة مرورها)، مثلاً `u123_crm` و `u123_demo`. واختار PHP 8.3 أو أحدث.
+3. ارفع الملف المضغوط لمجلد الموقع، وفك الضغط بحيث `crm` و `public_html` يبقوا جنب بعض (وخلّي `public_html` القديم باسم تاني كنسخة احتياطية).
+4. من SSH: `php crm/artisan devinar:install` — بيسألك عن بيانات القاعدتين (كلمات المرور مخفية)، واسم الشركة، وإيميل وكلمة مرور الدخول، والبيانات التجريبية. بيجرّب الاتصال قبل ما يكمل، وبيكتب `.env`، ويعمل الجداول والشركة، وبيقفل نفسه بعد ما يخلص.
+
+التحديث بعد كده: ارفع الملفات الجديدة جوه `crm/` **من غير** `.env`، والملفات اللي في `public/build` تروح `public_html/build`، وبعدين `php crm/artisan migrate --force && php crm/artisan tenants:migrate --force`.
 
 ## تحديث قاعدة البيانات بعد أي تحديث
 

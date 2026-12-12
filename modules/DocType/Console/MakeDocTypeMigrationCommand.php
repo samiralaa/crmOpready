@@ -87,7 +87,10 @@ return new class extends Migration
             \$table->timestamps();
             \$table->softDeletes();
 
-            \$table->index('custom', '{$table}_custom_gin', 'gin');
+            // GIN (JSON search) indexes exist on PostgreSQL only.
+            if (Schema::getConnection()->getDriverName() === 'pgsql') {
+                \$table->index('custom', '{$table}_custom_gin', 'gin');
+            }
         });
     }
 

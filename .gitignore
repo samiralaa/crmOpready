@@ -25,3 +25,5 @@ yarn-error.log
 /.zed
 /deploy/output
 /storage/installed.lock
+/database/*.sqlite*
+/database/tenant*

@@ -6,6 +6,7 @@ namespace Modules\Platform\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Modules\Platform\Console\CreateTenantCommand;
+use Modules\Platform\Console\InstallCommand;
 
 class PlatformServiceProvider extends ServiceProvider
 {
@@ -18,6 +19,7 @@ class PlatformServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 CreateTenantCommand::class,
+                InstallCommand::class,
             ]);
         }
     }
