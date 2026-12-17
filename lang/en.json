@@ -1,4 +1,5 @@
 {
+    "ui.loading": "Loading…",
     "ui.login.title": "Sign in",
     "ui.login.email": "Email",
     "ui.login.password": "Password",
